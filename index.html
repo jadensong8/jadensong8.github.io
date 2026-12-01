@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,66 +7,317 @@
   <meta name="description" content="Personal engineering ePortfolio of a Georgia Tech student.">
   <title>Engineering ePortfolio | Georgia Tech Student</title>
   <style>
-    :root { --navy:#051e39; --deep:#061321; --panel:#0e2843; --gold:#b39051; --white:#f5f7fb; --muted:#b7c6d5; --line:#29445f; }
+    :root {
+      --navy:#051e39;
+      --deep:#061321;
+      --panel:#0e2843;
+      --gold:#b39051;
+      --white:#f5f7fb;
+      --muted:#b7c6d5;
+      --line:#29445f;
+    }
+
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--deep); color:var(--white); font-family:Arial,Helvetica,sans-serif; line-height:1.7; }
+
+    body {
+      margin:0;
+      background:var(--deep);
+      color:var(--white);
+      font-family:Arial,Helvetica,sans-serif;
+      line-height:1.7;
+    }
+
     a { color:inherit; }
-    a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
-    header { background:var(--navy); border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:10; }
-    .wrap { max-width:1050px; margin:0 auto; padding:0 24px; }
-    nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:17px 0; }
-    .brand { font-size:18px; font-weight:800; letter-spacing:.3px; text-decoration:none; }
+
+    a:focus-visible {
+      outline:3px solid var(--gold);
+      outline-offset:4px;
+    }
+
+    header {
+      background:var(--navy);
+      border-bottom:2px solid var(--gold);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .wrap {
+      max-width:1050px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+
+    nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+      padding:17px 0;
+    }
+
+    .brand {
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:.3px;
+      text-decoration:none;
+    }
+
     .brand span { color:var(--gold); }
-    .links { display:flex; flex-wrap:wrap; gap:18px; }
-    .links a { text-decoration:none; font-size:14px; color:var(--muted); }
+
+    .links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+    }
+
+    .links a {
+      text-decoration:none;
+      font-size:14px;
+      color:var(--muted);
+    }
+
     .links a:hover { color:var(--gold); }
-    .hero { background:linear-gradient(145deg,var(--navy),#0b2e4b 75%,#163d5d); padding:100px 0 95px; border-bottom:1px solid var(--line); }
-    .eyebrow { text-transform:uppercase; font-size:13px; letter-spacing:2px; font-weight:bold; color:var(--gold); }
-    h1 { font-size:clamp(34px,5vw,58px); line-height:1.12; margin:15px 0 22px; max-width:800px; }
+
+    .hero {
+      background:linear-gradient(145deg,var(--navy),#0b2e4b 75%,#163d5d);
+      padding:100px 0 95px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .eyebrow {
+      text-transform:uppercase;
+      font-size:13px;
+      letter-spacing:2px;
+      font-weight:bold;
+      color:var(--gold);
+    }
+
+    h1 {
+      font-size:clamp(34px,5vw,58px);
+      line-height:1.12;
+      margin:15px 0 22px;
+      max-width:800px;
+    }
+
     h1 span, h2 span { color:var(--gold); }
     .lead { max-width:720px; font-size:19px; color:var(--muted); }
-    .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-    .button { display:inline-block; padding:12px 20px; border-radius:6px; text-decoration:none; font-weight:bold; border:1px solid var(--gold); }
-    .button.primary { background:var(--gold); color:#071729; }
+
+    .buttons {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .button {
+      display:inline-block;
+      padding:12px 20px;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:bold;
+      border:1px solid var(--gold);
+    }
+
+    .button.primary {
+      background:var(--gold);
+      color:#071729;
+    }
+
     .button.secondary { color:var(--gold); }
-    section { padding:76px 0; scroll-margin-top:100px; }
+
+    section {
+      padding:76px 0;
+      scroll-margin-top:100px;
+    }
+
     section:nth-of-type(even) { background:#091c30; }
+
     h2 { margin:0 0 22px; font-size:30px; }
     h3 { margin:0 0 12px; font-size:20px; color:var(--white); }
     p { margin:0 0 16px; }
-    .text { max-width:850px; color:var(--muted); }
-    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:25px; }
-    .card { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:9px; padding:26px; }
-    .card p { color:var(--muted); }
-    .tag { color:var(--gold); text-transform:uppercase; font-size:12px; font-weight:bold; letter-spacing:1px; }
-    .placeholder { border:1px dashed #7891a7; border-radius:7px; background:#112f4b; color:#d5dfeb; padding:28px; text-align:center; margin:18px 0; }
-    .hero-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(220px,.75fr); align-items:center; gap:42px; }
-    .hero-photo { width:100%; max-height:380px; aspect-ratio:4/5; object-fit:cover; border-radius:14px; border:2px solid var(--gold); box-shadow:0 20px 55px #0005; }
-    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px; }
-    figure { margin:0; }
-    .gallery figure { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-    .gallery img { display:block; width:100%; height:230px; object-fit:cover; }
-    figcaption { padding:12px 14px; color:var(--muted); font-size:13px; }
-    .project-image { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; margin:16px 0; }
-    @media(max-width:700px) { .hero-layout { grid-template-columns:1fr; } .hero-photo { max-width:300px; } .gallery { grid-template-columns:1fr; } .gallery img { height:260px; } }
-    .steps { padding-left:22px; color:var(--muted); }
-    .steps li { margin-bottom:12px; }
-    footer { background:var(--navy); border-top:2px solid var(--gold); text-align:center; padding:28px 16px; color:var(--muted); font-size:13px; }
-    @media(max-width:650px) { .hero{padding:70px 0;} section{padding:56px 0;} nav{align-items:flex-start;} .links{gap:12px;} }
 
-    .music-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:28px; }
+    .text { max-width:850px; color:var(--muted); }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      margin-top:25px;
+    }
+
+    .card {
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-top:3px solid var(--gold);
+      border-radius:9px;
+      padding:26px;
+    }
+
+    .card p { color:var(--muted); }
+
+    .tag {
+      color:var(--gold);
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:bold;
+      letter-spacing:1px;
+    }
+
+    .hero-layout {
+      display:grid;
+      grid-template-columns:minmax(0,1.7fr) minmax(220px,.75fr);
+      align-items:center;
+      gap:42px;
+    }
+
+    .hero-photo {
+      width:100%;
+      max-height:380px;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      border-radius:14px;
+      border:2px solid var(--gold);
+      box-shadow:0 20px 55px #0005;
+    }
+
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      margin-top:28px;
+    }
+
+    figure { margin:0; }
+
+    .gallery figure {
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .gallery img {
+      display:block;
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    figcaption {
+      padding:12px 14px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Discovery Project */
+
+    .feature {
+      max-width:900px;
+      margin-top:28px;
+      padding:clamp(22px,4vw,44px);
+    }
+
+    .feature h3 {
+      font-size:clamp(23px,3vw,31px);
+      margin:8px 0 14px;
+    }
+
+    .feature h4 {
+      font-size:21px;
+      color:var(--gold);
+      margin:34px 0 12px;
+    }
+
+    .feature p { line-height:1.85; }
+
+    .feature-photo { margin:24px 0 28px; }
+
+    .feature-photo img {
+      display:block;
+      width:100%;
+      max-height:530px;
+      object-fit:contain;
+      background:#071525;
+      border-radius:8px;
+      border:1px solid var(--line);
+    }
+
+    .feature-photo figcaption {
+      padding:10px 0;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Hobbies & Music */
+
+    .music-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px;
+      margin-top:28px;
+    }
+
     .music-card { padding:18px; }
-    .music-card img { display:block; width:100%; height:255px; object-fit:cover; object-position:center 35%; border-radius:6px; margin-bottom:20px; }
+
+    .music-card img {
+      display:block;
+      width:100%;
+      height:255px;
+      object-fit:cover;
+      object-position:center 35%;
+      border-radius:6px;
+      margin-bottom:20px;
+    }
+
     .music-card h3 { margin-top:7px; }
-    @media(max-width:850px) { .music-grid { grid-template-columns:1fr; } .music-card img { height:320px; object-position:center 30%; } }
+
+    footer {
+      background:var(--navy);
+      border-top:2px solid var(--gold);
+      text-align:center;
+      padding:28px 16px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media(max-width:850px) {
+      .music-grid { grid-template-columns:1fr; }
+
+      .music-card img {
+        height:320px;
+        object-position:center 30%;
+      }
+    }
+
+    @media(max-width:700px) {
+      .hero-layout { grid-template-columns:1fr; }
+      .hero-photo { max-width:300px; }
+      .gallery { grid-template-columns:1fr; }
+      .gallery img { height:260px; }
+    }
+
+    @media(max-width:650px) {
+      .hero { padding:70px 0; }
+      section { padding:56px 0; }
+      nav { align-items:flex-start; }
+      .links { gap:12px; }
+    }
   </style>
 </head>
+
 <body>
+
+  <!-- NAVIGATION -->
   <header>
     <div class="wrap">
       <nav aria-label="Main navigation">
-        <a class="brand" href="#home">ENGINEERING <span>ePORTFOLIO</span></a>
+        <a class="brand" href="#home">
+          ENGINEERING <span>ePORTFOLIO</span>
+        </a>
+
         <div class="links">
           <a href="#about">About</a>
           <a href="#resume">Resume</a>
@@ -78,149 +330,427 @@
   </header>
 
   <main>
+
+    <!-- HOME -->
     <section class="hero" id="home">
       <div class="wrap">
-        <div class="hero-layout"><div>
-        <div class="eyebrow">Georgia Institute of Technology · Student Portfolio</div>
-        <h1>JADEN <span>SONG</span></h1>
-        <p class="lead">Welcome! I'm a Georgia Tech student interested in applying design, technology, and creative problem-solving to challenges that matter.</p>
-        <div class="buttons">
-          <a class="button primary" href="#projects">Explore My Projects</a>
-          <a class="button secondary" href="#about">About Me</a>
-        </div>
-        </div>
-        <img class="hero-photo" src="portrait.jpg" alt="Personal portrait at an outdoor cafe">
+        <div class="hero-layout">
+          <div>
+            <div class="eyebrow">
+              Georgia Institute of Technology · Student Portfolio
+            </div>
+
+            <h1>JADEN <span>SONG</span></h1>
+
+            <p class="lead">
+              Welcome! I'm a Georgia Tech student interested
+              in applying design, technology, and creative
+              problem-solving to challenges that matter.
+            </p>
+
+            <div class="buttons">
+              <a class="button primary" href="#projects">
+                Explore My Projects
+              </a>
+
+              <a class="button secondary" href="#about">
+                About Me
+              </a>
+            </div>
+          </div>
+
+          <img
+            class="hero-photo"
+            src="portrait.jpg"
+            alt="Personal portrait at an outdoor cafe"
+          >
         </div>
       </div>
     </section>
 
+    <!-- ABOUT ME -->
     <section id="about">
       <div class="wrap">
         <div class="eyebrow">01 · My Story</div>
         <h2>About <span>Me</span></h2>
+
         <div class="text">
-          <p>I'm an engineering student at the Georgia Institute of Technology with a background in applied mathematics and computer science from Emory University. My academic journey has strengthened my analytical problem-solving skills, while Georgia Tech has given me opportunities to apply them through hands-on engineering projects.</p>
-          <p>During my mandatory military service in South Korea, I served at the Joint Security Area (JSA) along the Korean Demilitarized Zone. I witnessed fellow soldiers experience serious back injuries from physically demanding tasks, sometimes severe enough to end their service. That experience inspired my interest in wearable robotics and exoskeletons that can support human movement and reduce the risk of injury.</p>
-          <p>I'm developing skills in computer-aided design (CAD), electronics, and mechanical system design. Beyond engineering, I enjoy playing guitar as a proud member of GT Oscar Band. I hope to combine my academic background and personal experiences to develop practical technologies that improve safety and mobility.</p>
+          <p>
+            I'm an engineering student at the Georgia Institute
+            of Technology with a background in applied mathematics
+            and computer science from Emory University.
+            My academic journey has strengthened my analytical
+            problem-solving skills, while Georgia Tech has given
+            me opportunities to apply them through hands-on
+            engineering projects.
+          </p>
+
+          <p>
+            During my mandatory military service in South Korea,
+            I served at the Joint Security Area (JSA) along the
+            Korean Demilitarized Zone. I witnessed fellow soldiers
+            experience serious back injuries from physically
+            demanding tasks, sometimes severe enough to end their
+            service. That experience inspired my interest in wearable
+            robotics and exoskeletons that can support human movement
+            and reduce the risk of injury.
+          </p>
+
+          <p>
+            I'm developing skills in computer-aided design (CAD),
+            electronics, and mechanical system design.
+            Beyond engineering, I enjoy playing guitar as a proud
+            member of GT Oscar Band. I hope to combine my academic
+            background and personal experiences to develop practical
+            technologies that improve safety and mobility.
+          </p>
         </div>
-        <div class="gallery" aria-label="Photos from my experiences">
-          <figure><img src="jsa-service.jpg" alt="During my military service near a Military Demarcation Line sign" loading="lazy"><figcaption>My military service at the Joint Security Area (JSA)</figcaption></figure>
-          <figure><img src="emory.jpg" alt="Group photograph at the Emory University sign" loading="lazy"><figcaption>My academic journey at Emory University</figcaption></figure>
-          <figure><img src="jsa-panorama.jpg" alt="View across the Joint Security Area buildings" loading="lazy"><figcaption>A view of the Joint Security Area</figcaption></figure>
+
+        <div class="gallery">
+          <figure>
+            <img src="jsa-service.jpg"
+                 alt="My military service at the JSA"
+                 loading="lazy">
+            <figcaption>
+              My military service at the Joint Security Area (JSA)
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img src="emory.jpg"
+                 alt="Group photo at Emory University"
+                 loading="lazy">
+            <figcaption>
+              My academic journey at Emory University
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img src="jsa-panorama.jpg"
+                 alt="View of the Joint Security Area"
+                 loading="lazy">
+            <figcaption>
+              A view of the Joint Security Area
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
+    <!-- RESUME -->
     <section id="resume">
       <div class="wrap">
         <div class="eyebrow">02 · Qualifications</div>
         <h2>My <span>Resume</span></h2>
-        <p class="text">A summary of my education, technical skills, project experience, and professional experience.</p>
+
+        <p class="text">
+          A summary of my education, technical skills,
+          project experience, and professional experience.
+        </p>
+
         <div class="card">
           <h3>Resume PDF</h3>
-          <a class="button primary" href="resume.pdf" target="_blank" rel="noopener">View / Download Resume</a>
+
+          <a class="button primary"
+             href="resume.pdf"
+             target="_blank"
+             rel="noopener">
+            View / Download Resume
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- CAREER GOALS -->
     <section id="goals">
       <div class="wrap">
         <div class="eyebrow">03 · Looking Ahead</div>
         <h2>Career <span>Goals</span></h2>
-        <p class="text">My long-term goal is to develop engineering technologies that improve human mobility, prevent injuries, and support individuals working in physically demanding environments. I hope to achieve this by strengthening my technical skills, participating in wearable robotics research at Georgia Tech, and pursuing opportunities to serve military personnel and veterans. Through these experiences, I aim to combine engineering innovation with a commitment to public service.</p>
+
+        <p class="text">
+          My long-term goal is to develop engineering technologies
+          that improve human mobility, prevent injuries, and support
+          individuals working in physically demanding environments.
+          I hope to achieve this by strengthening my technical skills,
+          participating in wearable robotics research at Georgia Tech,
+          and pursuing opportunities to serve military personnel and
+          veterans. Through these experiences, I aim to combine
+          engineering innovation with a commitment to public service.
+        </p>
+
         <div class="cards">
-          <div class="card"><h3>Build Technical Skills</h3><p>Continue developing my skills in CAD, programming,
-    circuit analysis, and prototyping through coursework,
-    hands-on projects, and independent practice.
-    I aim to strengthen my ability to design, analyze,
-    and build functional engineering systems while
-    gaining experience integrating mechanical,
-    electrical, and software components.
-    These skills will provide a strong foundation
-    for pursuing a career in robotics.</p></div>
-          <div class="card"><h3>Gain Project/Research Experience</h3><p>     Pursue research opportunities at Georgia Tech's
-    EPIC Lab to help design, prototype, and test
-    wearable robotic systems that augment human
-    movement and reduce the risk of injury.
-    Through collaborative research, I hope to gain
-    hands-on experience with the engineering design
-    process, from developing initial concepts to
-    evaluating and improving prototypes.
-    I also aim to learn from experienced researchers
-    and contribute to projects that address
-    real-world challenges.</p></div>
-          <div class="card"><h3>Serve the Veteran Community</h3><p>Explore opportunities to serve as a combat medic in the Georgia Army National Guard while continuing to support U.S. and South Korean veteran communities. I hope to combine my military experience, medical training, and engineering background to improve the health, safety, and mobility of service members and veterans.</p></div>
+
+          <div class="card">
+            <h3>Build Technical Skills</h3>
+
+            <p>
+              Continue developing my skills in CAD, programming,
+              circuit analysis, and prototyping through coursework,
+              hands-on projects, and independent practice.
+              I aim to strengthen my ability to design, analyze,
+              and build functional engineering systems while
+              gaining experience integrating mechanical,
+              electrical, and software components.
+              These skills will provide a strong foundation
+              for pursuing a career in robotics.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Gain Project/Research Experience</h3>
+
+            <p>
+              Pursue research opportunities at Georgia Tech's
+              EPIC Lab to help design, prototype, and test
+              wearable robotic systems that augment human
+              movement and reduce the risk of injury.
+              Through collaborative research, I hope to gain
+              hands-on experience with the engineering design
+              process, from developing initial concepts to
+              evaluating and improving prototypes.
+              I also aim to learn from experienced researchers
+              and contribute to projects that address
+              real-world challenges.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Serve the Veteran Community</h3>
+
+            <p>
+              Explore opportunities to serve as a combat medic
+              in the Georgia Army National Guard while continuing
+              to support U.S. and South Korean veteran communities.
+              I hope to combine my military experience,
+              medical training, and engineering background
+              to improve the health, safety, and mobility
+              of service members and veterans.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-<section id="projects">
-  <div class="wrap">
-    <div class="eyebrow">04 · Engineering Work</div>
-    <h2>Technical <span>Projects</span></h2>
+    <!-- DISCOVERY PROJECT -->
+    <section id="projects">
+      <div class="wrap">
 
-    <p class="text">
-      This section highlights some of my hands-on engineering work,
-      including projects in embedded systems and design.
-    </p>
+        <div class="eyebrow">04 · Engineering Work</div>
+        <h2>Technical <span>Projects</span></h2>
 
-    <div class="cards">
-      <article class="card">
-        <div class="tag">ECE 2035 · Embedded Systems</div>
-        <h3>Conveyor Belt Display Project</h3>
+        <p class="text">
+          My Discovery Project is a personal programming
+          experiment inspired by concepts I studied in
+          ECE 2035 at Georgia Tech.
+        </p>
 
-        <img
-          class="project-image"
-          src="ece2035-conveyor.jpg"
-          alt="ECE 2035 conveyor belt display project showing the name JADEN on a small screen"
-          loading="lazy"
-        >
+        <article class="card feature">
 
-<p>
-  This project was adapted from my ECE 2035 work and customized so that
-  my name, <strong>JADEN</strong>, moves around the conveyor belt display.
-  I used a microcontroller, pushbuttons, and a display module to create
-  an interactive embedded system on a breadboard platform.
-</p>
+          <div class="tag">
+            Discovery Project · Independent Programming · ECE 2035 Concepts
+          </div>
 
-<p>
-  The project helped me develop skills in circuit assembly, embedded
-  programming, debugging, and modifying an existing design to achieve
-  a specific visual output.
-</p>
-      </article>
-    </div>
-  </div>
-</section>
+          <h3>Interactive Conveyor Belt Display</h3>
 
+          <figure class="feature-photo">
+            <img
+              src="ece2035-conveyor.jpg"
+              alt="Breadboard and display showing the name JADEN moving around a conveyor belt-style path"
+              loading="lazy"
+            >
+
+            <figcaption>
+              My conveyor belt-style display, adapted from
+              concepts and materials I studied in ECE 2035.
+            </figcaption>
+          </figure>
+
+          <h4>The Problem</h4>
+
+          <p>
+            For my Discovery Project, I wanted to challenge myself
+            by creating a simple interactive program using concepts
+            I learned in ECE 2035 at Georgia Tech. Unlike a typical
+            class assignment, this project began as something I
+            wanted to make for fun. I was interested in seeing
+            whether I could take the programming concepts and
+            hardware I had been studying and use them to create
+            something of my own.
+          </p>
+
+          <p>
+            My goal was to develop a conveyor belt-style display
+            where the letters of my name, "JADEN," would move around
+            the screen. Although the idea seemed simple at first,
+            I quickly realized that translating it into a working
+            program required more thought than I expected.
+            I needed to figure out how to represent the movement
+            of individual letters, update their positions,
+            and create a smooth visual effect on the display.
+          </p>
+
+          <h4>The Process</h4>
+
+          <p>
+            I began by reviewing materials from my ECE 2035 course
+            and studying additional programming concepts independently.
+            I wanted to understand how I could adapt what I had
+            learned in class rather than simply following an existing
+            set of instructions. This required me to experiment with
+            different ideas, identify what I did not understand,
+            and research possible approaches on my own.
+          </p>
+
+          <p>
+            One of the biggest challenges I encountered involved
+            doubly linked lists. Although I had studied the concept
+            in class, applying it to my own program was more difficult
+            than understanding it theoretically.
+            I struggled with visualizing how the data structure
+            could help organize the letters and how their movement
+            should be represented on the display.
+          </p>
+
+          <p>
+            Another challenge was figuring out how to make the letters
+            appear to move continuously around the conveyor belt.
+            I had to think carefully about how the letters would
+            change positions and how those changes would be reflected
+            visually. There were times when I understood what
+            I wanted the program to do but had difficulty translating
+            that idea into code.
+          </p>
+
+          <p>
+            To overcome these challenges, I spent additional time
+            studying independently, reviewing course materials,
+            and experimenting with my implementation.
+            Rather than abandoning the project when something
+            did not work as expected, I tried to understand the
+            underlying problem and adjust my approach.
+            This process helped me become more comfortable learning
+            unfamiliar concepts and applying them through trial
+            and error.
+          </p>
+
+          <h4>The Outcome</h4>
+
+          <p>
+            The final project turned out better than I originally
+            expected. I was able to create a visual display featuring
+            my name moving around a conveyor belt-style path.
+            Seeing something that began as a simple idea become
+            a working demonstration was especially rewarding because
+            I had developed it through my own curiosity and
+            independent effort.
+          </p>
+
+          <p>
+            More importantly, the project helped me recognize the
+            difference between understanding a programming concept
+            in a classroom setting and applying it to an actual
+            project. Working through difficulties with doubly
+            linked lists and visualizing movement strengthened
+            my problem-solving abilities and gave me greater
+            confidence in approaching unfamiliar technical challenges.
+          </p>
+
+          <p>
+            This experience reminded me that engineering does not
+            always have to begin with a complicated problem or a
+            large-scale design. Sometimes, even a small personal
+            project can provide meaningful opportunities to learn.
+            Moving forward, I hope to continue building on what
+            I learn in my courses by exploring independent projects,
+            experimenting with new ideas, and developing my skills
+            through hands-on experience.
+          </p>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- HOBBIES & MUSIC -->
     <section id="hobbies">
       <div class="wrap">
+
         <div class="eyebrow">05 · Beyond Engineering</div>
         <h2>Hobbies <span>&amp; Music</span></h2>
-        <p class="text">Music has been an important part of my life alongside academics and engineering. Performing with different groups has given me opportunities to collaborate, practice consistently, and connect with people through music.</p>
+
+        <p class="text">
+          Music has been an important part of my life alongside
+          academics and engineering. Performing with different
+          groups has given me opportunities to collaborate,
+          practice consistently, and connect with people
+          through music.
+        </p>
+
         <div class="music-grid">
+
           <article class="card music-card">
-            <img src="hazel-eyes-bass.jpg" alt="Playing bass guitar on stage with Hazel Eyes" loading="lazy">
+            <img
+              src="hazel-eyes-bass.jpg"
+              alt="Playing bass guitar on stage with Hazel Eyes"
+              loading="lazy"
+            >
+
             <div class="tag">Emory University · Bass</div>
             <h3>Hazel Eyes Band</h3>
-            <p>During my time at Emory University, I played bass for Hazel Eyes. Performing with the band helped me develop my sense of rhythm and learn how to support a group through listening and teamwork.</p>
+
+            <p>
+              During my time at Emory University, I played bass
+              for Hazel Eyes. Performing with the band helped
+              me develop my sense of rhythm and learn how to
+              support a group through listening and teamwork.
+            </p>
           </article>
+
           <article class="card music-card">
-            <img src="guitar.jpg" alt="Playing electric guitar at church in a red T-shirt" loading="lazy">
+            <img
+              src="guitar.jpg"
+              alt="Playing electric guitar at church"
+              loading="lazy"
+            >
+
             <div class="tag">Church · Guitar</div>
             <h3>Church Music</h3>
-            <p>I also play guitar at my church. Preparing music and playing with others has given me a meaningful way to contribute to my community while continuing to improve as a musician.</p>
+
+            <p>
+              I also play guitar at my church. Preparing music
+              and playing with others has given me a meaningful
+              way to contribute to my community while continuing
+              to improve as a musician.
+            </p>
           </article>
+
           <article class="card music-card">
-            <img src="oscar-band.jpg" alt="Group photo with fellow musicians at Georgia Tech" loading="lazy">
+            <img
+              src="oscar-band.jpg"
+              alt="Group photo with fellow musicians at Georgia Tech"
+              loading="lazy"
+            >
+
             <div class="tag">Georgia Tech · Guitar</div>
             <h3>Oscar Band</h3>
-            <p>I currently play guitar for Oscar Band at Georgia Tech. Being part of the band allows me to continue performing and collaborating with other musicians while pursuing my engineering studies.</p>
+
+            <p>
+              I currently play guitar for Oscar Band at Georgia Tech.
+              Being part of the band allows me to continue performing
+              and collaborating with other musicians while pursuing
+              my engineering studies.
+            </p>
           </article>
+
         </div>
       </div>
     </section>
+
   </main>
-  <footer>Personal student ePortfolio · Georgia Institute of Technology · Not an official university website</footer>
+
+  <footer>
+    Personal student ePortfolio · Georgia Institute of Technology ·
+    Not an official university website
+  </footer>
+
 </body>
 </html>
